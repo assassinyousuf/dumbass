@@ -26,9 +26,17 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   background-color: rgb(189, 225, 122);
   margin: 0;
+  box-sizing: border-box;
+}
+
+/* responsive images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 .header_text {
@@ -93,4 +101,29 @@ select {
 
 .submit_btn:focus {
   outline: none;
+}
+
+/* Mobile adjustments */
+@media only screen and (max-width: 600px) {
+  .header_text {
+    font-size: 7vw;
+    margin-top: 10px;
+  }
+
+  form {
+    padding: 0 12px;
+    max-width: 94%;
+  }
+
+  input,
+  select,
+  .submit_btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .submit_btn {
+    padding: 14px;
+    font-size: 4.5vw;
+  }
 }

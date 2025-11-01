@@ -1,53 +1,77 @@
-# 💌 **Pookie Proposal Project** 💌
+# 💌 Pookie Proposal Project
 
-Welcome to the ultimate project for winning hearts, making your pookie swoon, and ensuring your proposal game is top-notch! 🎉 Whether you're gearing up for a magical "yes" or simply want to show off your coding chops, this project is for you.
+A small, playful static site to ask your “pookie” out. It’s built with plain HTML/CSS and includes a playful interactive button and a contact form that can be wired to EmailJS for simple email delivery.
 
-## 📜 **Project Overview**
+This README explains how to view the site locally, lists important files, and documents the recent mobile-friendly improvements.
 
-This project is a delightful HTML application designed to ask out your pookie in the most charming way possible. Complete with interactive elements and a touch of humor, it's the perfect way to make your pookie feel special. The project uses EmailJS to handle form submissions, so you can get those love notes straight to your inbox!
+## Quick overview
+- Static HTML/CSS site: no build step required.
+- Entry page: `index.html` (landing with GIF and the two buttons).
+- Secondary page: `yes.html` (form page — currently uses EmailJS placeholders).
 
-## 💌 **EmailJS Integration**
+## Files of interest
+- `index.html` — landing page with the moving “No” button and the “Yes” button that navigates to `yes.html`.
+- `yes.html` — contains the contact form and the emailjs integration script (placeholders for keys/IDs).
+- `styles.css` — styles for `index.html` (now includes responsive rules).
+- `yes_style.css` — styles for `yes.html` (now includes responsive rules).
 
-To make sure your messages don't get lost in cyberspace, we've used EmailJS to handle sending emails. Here’s what you need to know:
+## Mobile / Responsive changes applied
+I updated the site to be mobile-friendly. Key changes:
 
-1. **EmailJS Public Key**: Replace `"YOUR_PUBLIC_KEY"` in `yes.html` with your actual EmailJS public key. You can find this in your EmailJS dashboard.
-2. **Service ID**: Replace `"contact_service"` with your actual EmailJS service ID.
-3. **Template ID**: Replace `"contact_form"` with your actual EmailJS template ID.
-4. **Recipient Email**: Make sure the form is set to send emails to the correct address—by default, it’s set to `youremailaddress@pookie.in`.
+- Added `<meta name="viewport" content="width=device-width, initial-scale=1">` and `<meta charset="utf-8">` to both HTML files so mobile browsers render at the device width.
+- Made images fluid (`img { max-width: 100%; height: auto; }`) so GIFs don't overflow the viewport.
+- Added media queries (max-width: 600px) to:
+   - Stack the buttons vertically and make them wider for easier tapping.
+   - Scale down header text on small screens.
+   - Limit GIF max-height so content doesn't get pushed off-screen.
+- Updated form styles so inputs and submit button expand to full width on narrow screens and have larger touch targets.
 
-## 🚀 **Getting Started**
+If you want the moving/escaping “No” button disabled on touch devices (recommended for better UX on phones), you can wrap its logic with a touch-detection guard in `index.html`:
 
-1. **Fork the Repository**: Click that glorious “Fork” button to make your own copy of this project.
-2. **Update EmailJS Settings**: Make sure to replace the placeholders in the `yes.html` file with your actual EmailJS credentials.
-3. **Deploy Your Site**: Use [Render](https://render.com) to deploy your static site. Simply follow the steps below.
+```html
+// only run move logic on non-touch devices
+if (!('ontouchstart' in window)) {
+   // add mouseover handler that moves the button
+}
+```
 
-### Render Deployment
+## EmailJS (optional)
+The form/scripts currently include placeholders. To enable email sending with EmailJS:
 
-1. **Connect Your Repository**: Link your GitHub repository containing this project to Render.
-2. **Configure Settings**:
-   - **Root Directory**: Leave this empty if your `index.html` is in the root of the repository. Otherwise, specify the subdirectory (e.g., `src`).
-   - **Build Command**: Leave this empty for static sites.
-   - **Publish Directory**: Enter `./` if your `index.html` is in the root. Adjust if your files are in a different directory.
-3. **Deploy**: Click the deploy button and wait for Render to build and publish your site.
+1. Create an EmailJS account and get a Public Key, Service ID, and Template ID.
+2. In `yes.html`, replace the `emailjs.init("")` argument with your public key.
+3. Update the `sendForm` call (or the action) to include your Service ID and Template ID.
 
-## 🎨 **Customization**
+Remember to never commit private API secrets to a public repo.
 
-Feel free to customize the text, colors, and images to better fit your unique love story. Make it as personal and hilarious as you like!
+## How to view locally
+The site is static so the quickest way is to open `index.html` in your browser. For a slightly more realistic environment (useful for fetches or consistent behavior), run a local static server.
 
-## 💌 **Example Usage**
+In PowerShell / Terminal (requires Python installed):
 
-**Pookie Proposal Page**: This is where you ask your pookie out! Customize the text to match your own romantic flair.
+```powershell
+# from the project root
+python -m http.server 8000
+# or, if your system uses `py` launcher
+py -m http.server 8000
 
-**Contact Form**: Collect responses from your pookie and ensure they feel special. Replace the EmailJS template with your own for a personalized touch.
+# then open http://localhost:8000 in your browser
+```
 
-## 📣 **Contributing**
+Or just double-click `index.html` to open it in your browser.
 
-If you have a funny idea or an improvement, open an issue or a pull request! Just remember, this project is all about spreading love and laughter, so keep it fun and friendly.
+## Testing mobile
+- Use your browser DevTools (Ctrl+Shift+I) → Toggle device toolbar to simulate phones. Check the stacked buttons, form width, and GIF sizing.
+- Test on an actual phone by copying the project to a live host (GitHub Pages, Render, or local network server) if you want to try touch interactions.
 
-## 🤪 **Disclaimer**
+## Next suggested improvements
+- Disable the moving “No” button on touch devices (see snippet above).
+- Replace EmailJS placeholders with your real values to enable form submissions.
+- Add a small container max-width to center content on large screens for a more polished look.
 
-This project is intended for humorous and romantic purposes. If your pookie doesn't appreciate the effort, don’t blame the code—blame the delivery! 😂
-
-Happy proposing, and may the odds of a "Yes" be ever in your favor! 🌟
+## Contributing
+PRs and issues are welcome. Keep changes small and focused (styling, accessibility, or small UX improvements are great).
 
 ---
+_Enjoy — and may your Pookie say “Yes!”_ �
+

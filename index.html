@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="container">
       <div>
-        <h1 class="header_text1">Pookie Wanna go out with me 🙂?</h1>
+        <h1 class="header_text1">Are you a mental 🙂?</h1>
         <h1 class="header_text">You can yap as much as you like 😊</h1>
       </div>
       <div class="gif_container">
@@ -16,35 +18,66 @@
         />
       </div>
       <div class="buttons">
-        <button class="btn" id="yesButton" onclick="nextPage()">
-          My Pookie 🥰
-        </button>
-        <button
-          class="btn"
-          id="noButton"
-          onmouseover="moveButton()"
-          onclick="moveButton()"
-        >
-          Pretty Please 🥹
-        </button>
+        <button class="btn" id="yesButton">Yes I am🥰</button>
+        <button class="btn" id="noButton">No 🥹</button>
+
         <script>
-          function nextPage() {
-            window.location.href = "yes.html";
+          // Navigate to yes.html when the yes button is clicked
+          document.getElementById('yesButton').addEventListener('click', function () {
+            window.location.href = 'yes.html';
+          });
+
+          // Move the No button around the viewport.
+          function moveButton() {
+            const btn = document.getElementById('noButton');
+            // ensure absolute positioning so left/top take effect
+            if (getComputedStyle(btn).position !== 'absolute') {
+              btn.style.position = 'absolute';
+            }
+
+            const btnW = btn.offsetWidth;
+            const btnH = btn.offsetHeight;
+            const padding = 8; // small padding from edges
+
+            const maxX = Math.max(0, window.innerWidth - btnW - padding);
+            const maxY = Math.max(0, window.innerHeight - btnH - padding);
+
+            const x = Math.floor(Math.random() * maxX) + padding + window.scrollX;
+            const y = Math.floor(Math.random() * maxY) + padding + window.scrollY;
+
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
           }
 
-          function moveButton() {
-            var x =
-              Math.random() *
-                (window.innerWidth -
-                  document.getElementById("noButton").offsetWidth) -
-              85;
-            var y =
-              Math.random() *
-                (window.innerHeight -
-                  document.getElementById("noButton").offsetHeight) -
-              48;
-            document.getElementById("noButton").style.left = `${x}px`;
-            document.getElementById("noButton").style.top = `${y}px`;
+          // Simple Android/touch detection
+          function isTouchDevice() {
+            return ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+          }
+
+          function isAndroid() {
+            return /Android/i.test(navigator.userAgent);
+          }
+
+          const noBtn = document.getElementById('noButton');
+
+          if (isAndroid() && isTouchDevice()) {
+            // On Android devices, move when the user taps/presses the button
+            noBtn.addEventListener('touchstart', function (e) {
+              // prevent focus / click fallout
+              e.preventDefault();
+              moveButton();
+            }, { passive: false });
+
+            // also support click as fallback
+            noBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              moveButton();
+            });
+          } else {
+            // On desktops and non-Android touch devices, move on hover
+            noBtn.addEventListener('mouseover', moveButton);
+            // also move on click to make it playful on other devices
+            noBtn.addEventListener('click', moveButton);
           }
         </script>
       </div>
